@@ -16,6 +16,14 @@ MAX_LENGTH = 200
 
 
 def main() -> int:
+    if "\n" in HEADLINE or "\r" in HEADLINE:
+        print(
+            "error: headline must be a single line (no newline or "
+            "carriage-return characters allowed)",
+            file=sys.stderr,
+        )
+        return 1
+
     if not HEADLINE or len(HEADLINE) > MAX_LENGTH:
         print(
             f"error: headline must be non-empty and at most {MAX_LENGTH} "
